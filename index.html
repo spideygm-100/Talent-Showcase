@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Showcase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="navbar" class="hidden">
+        <div class="nav-container">
+            <h1 class="logo">TalentShow</h1>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" id="nav-home">Home Feed</a></li>
+                <li><a href="#" id="nav-profile">My Profile</a></li>
+                <li><a href="#" id="nav-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="app-container">
+        
+        <section id="auth-section" class="view-section">
+            <div class="auth-box">
+                <h1 class="logo text-center">TalentShow</h1>
+                
+                <div id="login-form-container">
+                    <h2>Login</h2>
+                    <form id="login-form">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="submit" class="btn">Log In</button>
+                    </form>
+                    <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+                </div>
+
+                <div id="register-form-container" class="hidden">
+                    <h2>Register</h2>
+                    <form id="register-form">
+                        <input type="email" id="reg-email" placeholder="Email" required>
+                        <input type="password" id="reg-password" placeholder="Password" required>
+                        <button type="submit" class="btn">Sign Up</button>
+                    </form>
+                    <p>Already have an account? <a href="#" id="show-login">Log In</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="setup-section" class="view-section hidden">
+            <div class="auth-box setup-box">
+                <h2>Set Up Your Profile</h2>
+                <form id="setup-form">
+                    <input type="text" id="setup-name" placeholder="Full Name" required>
+                    <input type="text" id="setup-username" placeholder="Username (e.g. john_doe)" required>
+                    <input type="tel" id="setup-phone" placeholder="Phone Number" required>
+                    <label>Date of Birth:</label>
+                    <input type="date" id="setup-dob" required>
+                    
+                    <label>Profile Photo:</label>
+                    <input type="file" id="setup-photo" accept="image/*" required>
+                    
+                    <label>Primary Talent:</label>
+                    <select id="setup-talent" required>
+                        <option value="Singing">Singing</option>
+                        <option value="Dancing">Dancing</option>
+                        <option value="Editing">Video Editing</option>
+                        <option value="Comedy">Stand-up Comedy</option>
+                        <option value="Writing">Story Writing</option>
+                        <option value="Art">Visual Arts</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button type="submit" class="btn">Complete Profile</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="feed-section" class="view-section hidden">
+            <div class="feed-container" id="feed-container">
+                </div>
+        </section>
+
+        <section id="profile-section" class="view-section hidden">
+            <div class="profile-header">
+                <img src="" alt="Profile Pic" id="prof-image" class="prof-image">
+                <div class="profile-info">
+                    <h2 id="prof-username">Username</h2>
+                    <p class="talent-badge" id="prof-talent">Talent</p>
+                    <div class="profile-stats">
+                        <div><strong id="prof-posts-count">0</strong> Posts</div>
+                        <div><strong id="prof-followers">0</strong> Followers</div>
+                        <div><strong id="prof-following">0</strong> Following</div>
+                    </div>
+                    <p id="prof-name" class="prof-name">Full Name</p>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="create-post">
+                <h3>Showcase your talent</h3>
+                <form id="create-post-form">
+                    <input type="file" id="post-image" accept="image/*" required>
+                    <textarea id="post-caption" placeholder="Describe your work..." required></textarea>
+                    <button type="submit" class="btn">Post</button>
+                </form>
+            </div>
+
+            <div class="profile-grid" id="profile-grid">
+                </div>
+        </section>
+
+    </main>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
