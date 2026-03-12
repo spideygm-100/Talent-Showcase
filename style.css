@@ -1,0 +1,85 @@
+/* --- Global Variables & Reset --- */
+:root {
+    --primary-color: #0095f6;
+    --bg-color: #fafafa;
+    --text-color: #262626;
+    --border-color: #dbdbdb;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+body { background-color: var(--bg-color); color: var(--text-color); }
+a { text-decoration: none; color: var(--primary-color); }
+ul { list-style: none; }
+.hidden { display: none !important; }
+
+/* --- Buttons & Inputs --- */
+.btn {
+    background-color: var(--primary-color);
+    color: white; border: none; padding: 10px 15px; border-radius: 5px;
+    cursor: pointer; font-weight: bold; width: 100%; transition: 0.3s;
+}
+.btn:hover { background-color: #0077c5; }
+
+input, select, textarea {
+    width: 100%; padding: 10px; margin-bottom: 15px;
+    border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-color);
+}
+
+/* --- Navigation & Hamburger --- */
+nav { background: var(--white); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; }
+.nav-container { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+.logo { font-size: 1.5rem; font-family: cursive; cursor: pointer; }
+
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { color: var(--text-color); font-weight: 500; }
+.nav-links a:hover { color: var(--primary-color); }
+
+.hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+.hamburger span { width: 25px; height: 3px; background-color: var(--text-color); transition: 0.3s; }
+
+/* --- Auth & Setup Containers --- */
+.view-section { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+.auth-box { max-width: 400px; margin: 50px auto; background: var(--white); padding: 30px; border: 1px solid var(--border-color); border-radius: 5px; }
+.auth-box h2 { margin-bottom: 20px; text-align: center; }
+.text-center { text-align: center; margin-bottom: 20px; }
+.setup-box { max-width: 500px; }
+
+/* --- Feed --- */
+.feed-container { max-width: 500px; margin: 0 auto; }
+.post-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 5px; margin-bottom: 25px; }
+.post-header { display: flex; align-items: center; justify-content: space-between; padding: 15px; }
+.post-user-info { display: flex; align-items: center; gap: 10px; }
+.post-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.post-image { width: 100%; max-height: 500px; object-fit: cover; }
+.post-actions { padding: 15px; }
+.post-actions button { background: none; border: none; font-size: 1.2rem; cursor: pointer; margin-right: 15px; color: var(--text-color); }
+.follow-btn { padding: 5px 10px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; }
+.follow-btn.following { background: #efefef; color: var(--text-color); }
+.follow-btn.unfollowed { background: var(--primary-color); color: white; }
+
+/* --- Profile --- */
+.profile-header { display: flex; align-items: center; gap: 40px; margin-bottom: 30px; }
+.prof-image { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); }
+.profile-info { flex: 1; }
+.profile-stats { display: flex; gap: 20px; margin: 15px 0; }
+.talent-badge { display: inline-block; background: #e0f2fe; color: #0284c7; padding: 3px 8px; border-radius: 12px; font-size: 0.85rem; margin-top: 5px; }
+.prof-name { font-weight: bold; }
+.create-post { background: var(--white); padding: 20px; border: 1px solid var(--border-color); margin: 20px 0; border-radius: 5px; }
+
+/* Profile Grid */
+.profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid-item { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; cursor: pointer; }
+
+/* --- Responsive & Mobile --- */
+@media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: var(--white); padding: 20px; border-bottom: 1px solid var(--border-color); text-align: center; }
+    .nav-links.active { display: flex; }
+    .hamburger { display: flex; }
+    
+    .profile-header { flex-direction: column; text-align: center; gap: 20px; }
+    .profile-stats { justify-content: center; }
+    .prof-image { width: 100px; height: 100px; }
+    .profile-grid { gap: 5px; }
+}
